@@ -73,10 +73,16 @@ delete the folder.
 - Widevine is not included. If Google Chrome is installed, Marlin copies its
   Widevine module into the profile; otherwise the profile downloads it from
   Google.
-- Android profiles and automation (Playwright) are planned for future
-  releases.
-
 More details: [CHANGELOG.md](CHANGELOG.md).
+
+## Roadmap
+
+Planned for the next versions:
+
+- **Fingerprint library** — ready-made fingerprints to choose from.
+- **Your own fingerprints** — add and use fingerprints of your own.
+- **Android profiles** — mobile browser profiles.
+- **Automation** — drive profiles with Playwright and similar tools.
 
 ## Requirements
 
