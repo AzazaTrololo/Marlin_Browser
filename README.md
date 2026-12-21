@@ -47,6 +47,7 @@ Marlin 0.1.0 (windows profile) was checked on 2026-12-21 and passed clean on:
 | [Adscore](https://www.adscore.com/) | ✅ clean |
 | [DataDome](https://datadome.co/) | ✅ passed |
 | [HUMAN Security](https://www.humansecurity.com/) | ✅ passed |
+| [fingerlab.dev](https://fingerlab.dev/checker) (ours) | ✅ clean |
 
 Checkers change over time; results are for this release.
 
