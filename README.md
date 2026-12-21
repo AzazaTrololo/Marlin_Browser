@@ -50,6 +50,9 @@ Marlin 0.1.0 (windows profile) was checked on 2026-12-21 and passed clean on:
 
 Checkers change over time; results are for this release.
 
+Check your own profile on our fingerprint checker:
+**[fingerlab.dev/checker](https://fingerlab.dev/checker)**
+
 ## Install
 
 1. Download the `marlin-<version>-win-x64.zip` archive from
