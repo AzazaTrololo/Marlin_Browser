@@ -39,6 +39,9 @@ Marlin 0.1.0 (windows profile) was checked on 2026-12-21 and passed clean on:
 | [CreepJS](https://abrahamjuliot.github.io/creepjs/) | ✅ clean |
 | [BrowserScan](https://www.browserscan.net/) | ✅ clean |
 | [Pixelscan](https://pixelscan.net/) | ✅ clean |
+| [Adscore](https://www.adscore.com/) | ✅ clean |
+| [DataDome](https://datadome.co/) | ✅ passed |
+| [HUMAN Security](https://www.humansecurity.com/) | ✅ passed |
 
 Checkers change over time; results are for this release.
 
