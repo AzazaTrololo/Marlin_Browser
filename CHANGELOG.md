@@ -4,6 +4,29 @@ All notable changes to Marlin Browser are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). Each release names the Chromium
 version it is built on and the Marlin patch round.
 
+## [0.1.1] — 2026-12-21
+
+Chromium 159.0.8154.59, patch round `c1b3`.
+
+### Added
+
+- **WebRTC mode per profile:** Auto (default, as in 0.1.0), Block (no IP
+  addresses at all), Spoof (the proxy's exit IP) and Real (your PC's real IP,
+  like stock Chrome).
+- **Paste a proxy as one line,** for example `socks5://user:pass@host:port`,
+  `host:port:user:pass`, `user:pass@host:port` or `host:port`. The manager
+  fills in the type, host, port, login and password. The API accepts the same
+  line.
+
+### Fixed
+
+- **WebRTC DNS leak.** With a proxy, websites could make the browser look up a
+  host name through your own DNS resolver (outside the proxy) by sending a
+  WebRTC candidate or TURN server by name. In Auto, Block and Spoof modes such
+  names are no longer looked up.
+- **Open tabs are restored** after a profile is stopped and started again.
+  Stop now closes the browser the same way as "Exit" in the Chrome menu.
+
 ## [0.1.0] — 2026-12-21
 
 Chromium 159.0.8154.59, patch round `c1b2`. First public release.
@@ -80,4 +103,5 @@ Chromium 159.0.8154.59, patch round `c1b2`. First public release.
 - The executables are not code-signed. Windows SmartScreen will warn on first
   run; on Windows 11 with Smart App Control turned on, Windows may block them.
 
+[0.1.1]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.1
 [0.1.0]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.0

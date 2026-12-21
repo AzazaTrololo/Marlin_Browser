@@ -26,6 +26,11 @@ This repository contains release builds only, no source code.
 - **Proxy per profile** — HTTP and SOCKS5, with or without a password.
   Time zone, languages and WebRTC follow the proxy's exit IP.
 - **Fingerprint settings** — "Hardware" and "Noise" sections per profile.
+- **WebRTC control** — Auto, Block, Spoof (proxy IP) or Real, per profile;
+  no WebRTC DNS leaks in Auto, Block and Spoof.
+- **Paste a proxy** — one line like `socks5://user:pass@host:port` fills
+  everything in.
+- **Tabs are kept** — a profile reopens the tabs it had when it was stopped.
 - **Chrome 159** — profiles report themselves as Chrome 159.0.8154.59.
   H.264 and AAC codecs are included.
 
@@ -47,7 +52,7 @@ Checkers change over time; results are for this release.
 
 ## Install
 
-1. Download `marlin-0.1.0-win-x64.zip` from
+1. Download the `marlin-<version>-win-x64.zip` archive from
    [Releases](https://github.com/AzazaTrololo/Marlin_Browser/releases/latest).
 2. Unpack it to any folder.
 3. Run `marlin.cmd`.
