@@ -82,7 +82,9 @@ Planned for the next versions:
 - **Fingerprint library** — ready-made fingerprints to choose from.
 - **Your own fingerprints** — add and use fingerprints of your own.
 - **Android profiles** — mobile browser profiles.
-- **Automation** — drive profiles with Playwright and similar tools.
+- **CDP automation** — drive profiles over the Chrome DevTools Protocol with
+  Playwright, Puppeteer and similar tools.
+- **Profile API** — create and manage profiles from your own code.
 
 ## Requirements
 
