@@ -103,6 +103,9 @@ pip install patchright requests
 ```
 
 No `patchright install` is needed: the script connects to the Marlin profile.
+Marlin must be running.
+
+### Use an existing profile
 
 ```python
 import os, pathlib, requests
@@ -125,6 +128,52 @@ try:
 finally:
     requests.post(f"{API}/api/profiles/{PROFILE}/stop", headers=headers)
 ```
+
+### Full cycle: create, open a site, close, delete
+
+The script makes a temporary profile and removes it at the end, also after an
+error. **Deleting a profile erases its cookies and logins for good.**
+
+```python
+import os, pathlib, requests
+from patchright.sync_api import sync_playwright
+
+API = "http://127.0.0.1:8199"
+token = pathlib.Path(os.environ["LOCALAPPDATA"], "marlin", "manager-token").read_text().strip()
+api = requests.Session()
+api.headers["X-Marlin-Token"] = token
+
+
+def call(method, path, **body):
+    r = api.request(method, API + path, json=body or None)
+    if not r.ok:
+        raise SystemExit(f"{r.status_code}: {r.json()['error']}")
+    return r.json()
+
+
+# 1. Create a profile. A proxy is optional: proxy="socks5://user:pass@host:port"
+profile = call("POST", "/api/profiles", name="Demo", persona="windows")
+path = f"/api/profiles/{profile['id']}"
+try:
+    if not profile["has_donor"]:
+        raise SystemExit("Press Capture host in Marlin once, then run this again")
+
+    # 2. Start it and connect
+    cdp = call("POST", path + "/start", automation="strict")["cdp"]
+    with sync_playwright() as p:
+        browser = p.chromium.connect_over_cdp(cdp["http"])
+        page = browser.contexts[0].new_page()
+
+        # 3. Open a site
+        page.goto("https://example.com")
+        print(page.title())
+finally:
+    # 4. Stop the profile and delete it with all its data
+    call("POST", path + "/stop")
+    call("DELETE", path)
+```
+
+### Tips
 
 - Work in `browser.contexts[0]`. `browser.new_context()` has none of the
   profile's cookies and gets a 1280x720 page size.
