@@ -30,6 +30,10 @@ This repository contains release builds only, no source code.
   no WebRTC DNS leaks in Auto, Block and Spoof.
 - **Paste a proxy** — one line like `socks5://user:pass@host:port` fills
   everything in.
+- **Cameras and microphones per profile** — each new profile has its own
+  device names, and the devices work.
+- **Automation** — a local API; drive profiles with
+  [Patchright](#automation) (recommended), Playwright or Puppeteer.
 - **Tabs are kept** — a profile reopens the tabs it had when it was stopped.
 - **Chrome 159** — profiles report themselves as Chrome 159.0.8154.59.
   H.264 and AAC codecs are included.
@@ -68,17 +72,80 @@ click "More info", then "Run anyway". Each release links to a VirusTotal scan.
 
 1. Press **Capture host** — Marlin reads your PC's characteristics once.
 2. Press **New profile**, give it a name and, optionally, a proxy.
-3. Press **Build donor**, then **Start**.
+3. Press **Start**.
 
-All data is kept in the `data\` folder next to `marlin.cmd`. To uninstall,
-delete the folder.
+All data is kept in `%LOCALAPPDATA%\marlin`, one folder for all versions. To
+uninstall, delete it and the program folder.
+
+## Move profiles to another PC
+
+1. Stop the profiles, press **Export** and set a password for the file.
+2. Copy the `.marlin` file to the other PC and press **Import** there.
+3. If that PC has no host capture yet, make one, then build the fingerprints.
+
+Whoever has the file and its password gets into the accounts. A forgotten
+password cannot be recovered. Do not use the same profile on both PCs at once.
+
+## Automation
+
+**We recommend [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python)
+for automation.** It is a drop-in replacement for Playwright that does not send
+`Runtime.enable`, a command web pages can use to detect automation. Start the
+profile in `strict` mode: Marlin then refuses that command altogether.
+
+| driver | mode | |
+|---|---|---|
+| **Patchright** | `strict` | **recommended** |
+| Playwright, Puppeteer | `compat` | works, but `Runtime.enable` is sent and pages may notice it |
+
+```
+pip install patchright requests
+```
+
+No `patchright install` is needed: the script connects to the Marlin profile.
+
+```python
+import os, pathlib, requests
+from patchright.sync_api import sync_playwright
+
+API = "http://127.0.0.1:8199"
+PROFILE = "<profile id>"  # GET /api/profiles lists them
+token = pathlib.Path(os.environ["LOCALAPPDATA"], "marlin", "manager-token").read_text().strip()
+headers = {"X-Marlin-Token": token}
+
+r = requests.post(f"{API}/api/profiles/{PROFILE}/start", headers=headers,
+                  json={"automation": "strict"})
+r.raise_for_status()
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.connect_over_cdp(r.json()["cdp"]["http"])
+        page = browser.contexts[0].new_page()  # the profile's own context
+        page.goto("https://example.com")
+        print(page.title())
+finally:
+    requests.post(f"{API}/api/profiles/{PROFILE}/stop", headers=headers)
+```
+
+- Work in `browser.contexts[0]`. `browser.new_context()` has none of the
+  profile's cookies and gets a 1280x720 page size.
+- Do not set a user agent, time zone, locale or geolocation in the script: the
+  profile sets them, and Marlin refuses the override.
+
+The full API reference opens from the **API** section of the manager
+(`http://127.0.0.1:8199/api-docs`).
+
+## Update
+
+Close Marlin (tray icon → Quit), unpack the new version next to the old one and
+start it: your profiles are there. Profiles of 0.1.1 and older are copied from
+that version's `data\` folder on the first start; the old folder is not changed.
 
 ## Good to know
 
 - Profiles on one PC share its hardware; they differ by noise and network
   settings.
 - Without a proxy, a profile uses your real IP, time zone and language.
-- Proxy passwords are stored in clear text in `data\profiles\`.
+- Proxy passwords are stored in clear text in the data folder.
 - Widevine is not included. If Google Chrome is installed, Marlin copies its
   Widevine module into the profile; otherwise the profile downloads it from
   Google.
@@ -91,9 +158,6 @@ Planned for the next versions:
 - **Fingerprint library** — ready-made fingerprints to choose from.
 - **Your own fingerprints** — add and use fingerprints of your own.
 - **Android profiles** — mobile browser profiles.
-- **CDP automation** — drive profiles over the Chrome DevTools Protocol with
-  Playwright, Puppeteer and similar tools.
-- **Profile API** — create and manage profiles from your own code.
 
 ## Requirements
 

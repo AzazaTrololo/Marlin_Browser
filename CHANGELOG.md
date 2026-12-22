@@ -4,6 +4,56 @@ All notable changes to Marlin Browser are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). Each release names the Chromium
 version it is built on and the Marlin patch round.
 
+## [0.1.2] — 2026-12-22
+
+Chromium 159.0.8154.59, patch round `c2`.
+
+### Added
+
+- **Camera and microphone per profile.** A new profile shows sites its own
+  plausible device names, and the camera and microphone work. The list
+  **Media devices** in the profile also offers the devices of this PC (what
+  existing profiles keep) and blocking.
+- **Export and import of profiles.** **Export** writes the chosen profiles to
+  one `.marlin` file protected by a password: settings, proxy, all cookies,
+  localStorage, IndexedDB. **Import** on another PC brings them back with the
+  logins. The fingerprint is built from the new PC with the same noise.
+- **Check proxy** in the profile card: exit IP, country, timezone and time,
+  before the profile is saved.
+- **Updates keep your profiles.** All versions use one data folder,
+  `%LOCALAPPDATA%\marlin`. Profiles of 0.1.1 and older are copied from their
+  `data\` folder on the first start (or with "…" → **From an old version**); the old
+  folder is not changed.
+- **Profiles follow the browser core.** After a core update the fingerprint is
+  rebuilt for the new version with the same noise. A profile opened in a newer
+  core does not start in an older one.
+- **Local automation API.** Start a profile with `{"automation": "strict"}`
+  or `{"automation": "compat"}` and drive it with Playwright, Puppeteer or
+  Patchright through a DevTools gateway of the manager. The browser itself
+  opens no TCP port for DevTools. We recommend Patchright with `strict`, which
+  blocks `Runtime.enable`; Playwright and Puppeteer need `compat`.
+- **Quitting or restarting the manager closes profiles started with
+  automation** (the browser ends when the gateway pipe closes); start them
+  again afterwards.
+- **API docs page** at `/api-docs` and an **API section** in the manager with
+  the address, a link to the docs, and the token (show, copy, regenerate).
+
+### Changed
+
+- **Simpler manager window.** The port of a proxy is always visible in the
+  list; hardware and noise settings are folded; what was called a donor is now
+  a fingerprint. Closing a profile card with unsaved changes asks first, Enter
+  saves. **Refresh** and **From an old version** moved to the "…" menu.
+- **`marlin.cmd` no longer keeps data next to itself.** Set `MARLIN_HOME` to
+  keep the data in a folder of your choice.
+- **Proxy password is visible.** The profile editor shows the stored proxy
+  password, and **Copy proxy** (in the editor and in the profile menu)
+  copies the whole proxy as one line. The API returns `proxy.password`.
+- **The API token is now required on every `/api` request** (except
+  `GET /api/health`). Scripts that called the API without the
+  `X-Marlin-Token` header now get 401 and must send the token from the API
+  section or the `manager-token` file.
+
 ## [0.1.1] — 2026-12-21
 
 Chromium 159.0.8154.59, patch round `c1b3`.
