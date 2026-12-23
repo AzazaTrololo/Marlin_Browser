@@ -4,6 +4,53 @@ All notable changes to Marlin Browser are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). Each release names the Chromium
 version it is built on and the Marlin patch round.
 
+## [0.1.3] — 2026-12-23
+
+Chromium 159.0.8154.59, patch round `c6`.
+
+### Added
+
+- **Fonts per profile.** A new profile gets its own set of fonts; draw another
+  one or choose by hand. Existing profiles keep the fonts of this PC.
+- **Export and import of a fingerprint** as a JSON file you can edit in any text
+  editor.
+- **DNS mode and Check DNS.** Behind a proxy, site names are looked up by the
+  proxy or by DNS over HTTPS through it; the check shows what a site sees.
+- **Hidden ports.** Ports of remote control programs on your PC look closed to
+  sites. The list can be changed in the profile.
+- **Profile list:** notes with editing in place, last start, **Duplicate**, a
+  warning when two profiles have the same proxy; starting many profiles can be
+  interrupted.
+- **Logins are protected on another PC.** A profile folder copied from another
+  Windows user or PC no longer starts silently and loses its logins: Marlin
+  offers export and import instead.
+
+### Changed
+
+- **The canvas hash of a profile with noise changes once** with this version:
+  the noise is new. WebGL noise is off by default, so profiles of one PC share
+  the WebGL hash of its video card.
+- **Every proxy goes through the local relay of Marlin.** A proxy that forbids
+  `CONNECT` to port 80 cannot open `http://` sites.
+- **WebRTC behind an HTTP proxy** in Auto mode shows the IP of the proxy, as with
+  SOCKS5; before, it was off. The mode Spoof is gone: it did the same as Auto,
+  and profiles and scripts that use it work as Auto.
+- **Scripts:** `browser.new_context(proxy=…)` is refused; set the proxy in the
+  profile.
+- Languages follow the country of the proxy more closely.
+- Two managers cannot use one data folder at the same time.
+
+### Fixed
+
+- Stopping a profile on a busy computer no longer takes 20 seconds and more.
+- A profile no longer opens without the manager, and so without its proxy, for
+  example from the Windows taskbar or after a restart of the PC.
+- WebRTC no longer shows VPN and IPv6 addresses of the PC to a site that may use
+  the camera or microphone.
+- An import on another PC keeps the extensions, home page and pinned tabs.
+- After a change of the proxy the list no longer shows the old country and IP.
+- Other fixes in the browser core and the manager.
+
 ## [0.1.2] — 2026-12-22
 
 Chromium 159.0.8154.59, patch round `c2`.
@@ -153,5 +200,7 @@ Chromium 159.0.8154.59, patch round `c1b2`. First public release.
 - The executables are not code-signed. Windows SmartScreen will warn on first
   run; on Windows 11 with Smart App Control turned on, Windows may block them.
 
+[0.1.3]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.3
+[0.1.2]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.2
 [0.1.1]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.1
 [0.1.0]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.0

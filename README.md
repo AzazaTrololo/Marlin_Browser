@@ -22,12 +22,20 @@ This repository contains release builds only, no source code.
 
 - **Isolated profiles** — separate cookies, storage and data for each profile.
 - **Host twin fingerprint** — a profile reports your own PC's hardware and
-  changes only what identifies the profile (canvas and WebGL noise).
+  changes only what identifies the profile (canvas noise, fonts).
 - **Proxy per profile** — HTTP and SOCKS5, with or without a password.
   Time zone, languages and WebRTC follow the proxy's exit IP.
 - **Fingerprint settings** — "Hardware" and "Noise" sections per profile.
-- **WebRTC control** — Auto, Block, Spoof (proxy IP) or Real, per profile;
-  no WebRTC DNS leaks in Auto, Block and Spoof.
+- **Fonts per profile** — each new profile has its own set; draw another one or
+  choose by hand.
+- **Fingerprint as a file** — export it to JSON, edit it in any text editor,
+  import it back or into another profile.
+- **WebRTC control** — Auto (proxy IP), Block or Real, per profile; no
+  WebRTC DNS leaks behind a proxy in Auto and Block.
+- **DNS control** — names are looked up by the proxy or by DNS over HTTPS
+  through it, never by the DNS of your PC; **Check DNS** shows what a site sees.
+- **Hidden ports** — ports of remote control programs on your PC look closed to
+  sites.
 - **Paste a proxy** — one line like `socks5://user:pass@host:port` fills
   everything in.
 - **Cameras and microphones per profile** — each new profile has its own
@@ -191,8 +199,8 @@ that version's `data\` folder on the first start; the old folder is not changed.
 
 ## Good to know
 
-- Profiles on one PC share its hardware; they differ by noise and network
-  settings.
+- Profiles on one PC share its hardware; they differ by noise, fonts and
+  network settings.
 - Without a proxy, a profile uses your real IP, time zone and language.
 - Proxy passwords are stored in clear text in the data folder.
 - Widevine is not included. If Google Chrome is installed, Marlin copies its
@@ -205,7 +213,6 @@ More details: [CHANGELOG.md](CHANGELOG.md).
 Planned for the next versions:
 
 - **Fingerprint library** — ready-made fingerprints to choose from.
-- **Your own fingerprints** — add and use fingerprints of your own.
 - **Android profiles** — mobile browser profiles.
 
 ## Requirements
