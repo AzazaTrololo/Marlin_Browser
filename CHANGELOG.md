@@ -4,6 +4,25 @@ All notable changes to Marlin Browser are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). Each release names the Chromium
 version it is built on and the Marlin patch round.
 
+## [0.1.4] — 2026-12-25
+
+Chromium 159.0.8154.59, patch round `c7`.
+
+### Added
+
+- **MCP server:** AI agents can work with your profiles through the manager.
+
+### Changed
+
+- **New look of the manager:** the profile card has tabs, everything about
+  fingerprints is on one page.
+- In profiles with noise the canvas and WebGL hashes can change once.
+
+### Fixed
+
+- Shadows on a canvas were missing in profiles with noise.
+- Smaller fixes and improvements.
+
 ## [0.1.3] — 2026-12-23
 
 Chromium 159.0.8154.59, patch round `c6`.
