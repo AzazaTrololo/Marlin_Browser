@@ -4,6 +4,27 @@ All notable changes to Marlin Browser are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). Each release names the Chromium
 version it is built on and the Marlin patch round.
 
+## [0.1.5] — 2026-12-29
+
+Chromium 159.0.8154.59, patch round `c7`.
+
+### Added
+
+- **Hints:** a "?" next to a field explains it and each of its options, in
+  English and Russian. They open with the mouse and from the keyboard.
+- **First start:** an empty list shows what to do in three steps.
+
+### Changed
+
+- **The manager window is redrawn:** running profiles stand out, the country of
+  the proxy is written in words, the main button of a profile says **Start** or
+  **Stop**, and the Fingerprint tab is much shorter.
+- Text is easier to read in the light and dark themes.
+
+### Fixed
+
+- Messages no longer cover the buttons of the list.
+
 ## [0.1.4] — 2026-12-25
 
 Chromium 159.0.8154.59, patch round `c7`.
@@ -219,6 +240,8 @@ Chromium 159.0.8154.59, patch round `c1b2`. First public release.
 - The executables are not code-signed. Windows SmartScreen will warn on first
   run; on Windows 11 with Smart App Control turned on, Windows may block them.
 
+[0.1.5]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.5
+[0.1.4]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.4
 [0.1.3]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.3
 [0.1.2]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.2
 [0.1.1]: https://github.com/AzazaTrololo/Marlin_Browser/releases/tag/v0.1.1
