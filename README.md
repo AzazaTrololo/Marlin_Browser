@@ -18,6 +18,19 @@ Profiles are managed from a small local app.
 
 This repository contains release builds only, no source code.
 
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/profiles-dark.png">
+  <img src="screenshots/profiles-light.png" alt="Profile manager: list of profiles with folders, proxies and status">
+</picture>
+
+| Proxy per profile | Network and language |
+|---|---|
+| <img src="screenshots/profile-proxy.png" alt="Profile card: name, folder, notes and proxy"> | <img src="screenshots/profile-network.png" alt="Profile card: DNS, WebRTC, hidden ports, languages and time zone"> |
+
+The profiles and proxies shown are made up.
+
 ## Features
 
 - **Isolated profiles** — separate cookies, storage and data for each profile.
