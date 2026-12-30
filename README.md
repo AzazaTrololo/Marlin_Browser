@@ -126,6 +126,12 @@ pip install patchright requests
 No `patchright install` is needed: the script connects to the Marlin profile.
 Marlin must be running.
 
+### Without a window
+
+Add `"headless": true` to the start and no window opens:
+`{"automation": "strict", "headless": true}`. The profile keeps the screen and
+window size of its fingerprint, and its cookies and tabs are saved on stop.
+
 ### Use an existing profile
 
 ```python

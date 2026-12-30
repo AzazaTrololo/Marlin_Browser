@@ -4,6 +4,24 @@ All notable changes to Marlin Browser are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). Each release names the Chromium
 version it is built on and the Marlin patch round.
 
+## [0.1.6] — 2026-12-30
+
+Chromium 159.0.8154.59, patch round `c7`.
+
+### Added
+
+- **Profiles without a window:** `"headless": true` in
+  `POST /api/profiles/{id}/start` and in the MCP tool `marlin_start_profile`.
+  Sites see the same screen and window size as with a window, and cookies and
+  tabs are saved on stop. The list shows such a profile as **Running, no
+  window**. Profiles still open in a window unless a script asks otherwise.
+
+### Known limits
+
+- Without a window, a page in full screen is lower by the height of the task
+  bar.
+- Quitting the manager closes the profiles started without a window.
+
 ## [0.1.5] — 2026-12-29
 
 Chromium 159.0.8154.59, patch round `c7`.
